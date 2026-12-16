@@ -41,7 +41,7 @@ export const useLazyFetchCharacters = () => {
       // 3. Construir la URL con el endpoint 'character' y los parámetros
       let url = `${API_BASE_URL}character?page=${page}`;
       if (name) {
-        url += `&name=${name}`; // Añadir el parámetro de búsqueda
+        url += `&name=${encodeURIComponent(name)}`; // Añadir el parámetro de búsqueda
       }
       
       const res = await $fetch<CharacterApiResponse>(url);
@@ -51,10 +51,9 @@ export const useLazyFetchCharacters = () => {
       store.setInfo(res.info);
       
     } catch (e: any) {
-      error.value = e;
+      // La API responde 404 cuando la búsqueda no tiene resultados
+      if (!(name && e.statusCode === 404)) error.value = e;
       store.clear();
-      // Nota: La API de Rick and Morty devuelve un 404 si no hay resultados, 
-      // lo cual dispara el catch. Esto es manejado correctamente por la UI.
     } finally {
       isLoading.value = false;
     }
@@ -186,16 +185,17 @@ export const useLazyFetchLocations = () => {
     try {
       let url = `${API_BASE_URL}location?page=${page}`;
       if (name) {
-         url += `&name=${name}`; 
+         url += `&name=${encodeURIComponent(name)}`;
       }
-      
+
       const res = await $fetch<LocationApiResponse>(url);
 
       store.setLocations(res.results);
       store.setInfo(res.info);
-      
+
     } catch (e: any) {
-      error.value = e;
+      // La API responde 404 cuando la búsqueda no tiene resultados
+      if (!(name && e.statusCode === 404)) error.value = e;
       store.clear();
     } finally {
       isLoading.value = false;

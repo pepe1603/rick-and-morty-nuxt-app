@@ -65,4 +65,4 @@ export interface Location {
 export interface LocationApiResponse {
   info: Info;
   results: Location[];
-}s
+}

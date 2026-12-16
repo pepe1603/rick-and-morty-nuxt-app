@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Character } from "~/store/types";
+import type { Character } from "~/types";
 import { useFetchCharacterById } from "~/composables/useRickAndMortyApi";
 
 // 1. Obtener la ruta
@@ -142,7 +142,7 @@ const getStatusUi = (status: Character["status"]) => {
 
             </div>
 
-            <UDivider />
+            <USeparator />
 
             <div>
               <div class="flex justify-between items-center mb-2">

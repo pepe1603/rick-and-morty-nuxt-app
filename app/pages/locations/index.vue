@@ -55,7 +55,7 @@ useHead({
       <UInput
         v-model="searchQuery"
         icon="i-lucide-search"
-        placeholder="Buscar ubicación  (El retraso es de 0.7 segundos)"
+        placeholder="Buscar ubicación"
         class="w-full max-w-lg"
         size="lg"
         variant="outline"
